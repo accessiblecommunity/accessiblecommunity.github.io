@@ -1,6 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
-import PolicyLayout from "../layouts/PolicyLayout.astro";
+import PolicyLayout from "../../layouts/PolicyLayout.astro";
 
 export async function getStaticPaths() {
   const policyCollection = await getCollection('policies');
@@ -10,10 +10,10 @@ export async function getStaticPaths() {
   }));
 }
 const { entry } = Astro.props;
-const { title, description } = entry.data;
+const { title, description, updated } = entry.data;
 const { Content } = await render(entry);
 ---
 
-<PolicyLayout {title} {description}>
+<PolicyLayout {title} {description} {updated}>
   <Content />
 </PolicyLayout>

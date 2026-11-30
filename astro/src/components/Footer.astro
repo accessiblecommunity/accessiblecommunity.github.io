@@ -61,10 +61,10 @@ import Row from "@components/Row.astro";
       <div>
         <FooterLinkList name="outreach">
           <h2 class="visually-hidden">Social Media</h2>
-          <ul class="text-center">
+          <ul class="list-unstyled text-center mb-3">
             {
               Socials?.map(({ icon, href, iconCls, name }) => (
-                <li class="d-inline-block ms-2 me-3">
+                <li class="d-inline-block mx-3">
                   <a
                     class="d-inline-block link-light"
                     href={href}

@@ -3,13 +3,15 @@ import ImageHeading from "../components/ImageHeading.astro";
 import Layout from "../layouts/Layout.astro";
 import ThemedSection from "../components/ThemedSection.astro";
 import type { PageMetadata } from "@lib/types";
+import { Icon } from "astro-icon/components";
 
 interface Props {
   title: string;
   description: string;
+  updated?: Date;
 }
 
-const { title, description } = Astro.props;
+const { title, description, updated } = Astro.props;
 const metadata: PageMetadata = {
   title,
   description,
@@ -22,12 +24,27 @@ const metadata: PageMetadata = {
       {title}
     </slot>
   </ImageHeading>
-  <ThemedSection styling="secondary">
-    <div class="d-print-none text-end pb-2">
-      <button class="btn btn-contrast-dark btn-info" onclick="window.print()">
-        Print this page
-      </button>
+  <div class="bg-primary">
+    <div class="container d-flex flex-row justify-content-between align-items-center py-2">
+      <span class="text-light">
+        { updated && (
+          <span class="d-none d-xs-inline-block">Last Updated:</span>
+          <time datetime={updated.toISOString()} set:text={updated.toLocaleDateString()} />
+        )}
+      </span>
+      <a href="#" class="d-print-none icon-link link-light px-1" onclick="window.print();">
+        <Icon name="bi:printer-fill" class="bi" />
+        Print
+      </a>
     </div>
+  </div>
+  <ThemedSection styling="secondary">
     <slot />
   </ThemedSection>
 </Layout>
+
+<style>
+  .text-secondary {
+    font-size: 0.875rem;
+  }
+</style>

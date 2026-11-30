@@ -1,17 +1,44 @@
 ---
-import { getEntry } from 'astro:content';
+import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
+import { groupBy } from 'lodash-es';
 
 interface Props {
   name: string;
 }
 
+type NavigationData = CollectionEntry<"navigation">["data"];
+
+async function loadNavigationEntry(id: string): Promise<NavigationData> {
+  if (id === "policies") {
+    const policies = await getCollection("policies");
+    return policies.reduce(
+      (data: NavigationData, p: CollectionEntry<"policies">) => {
+        const group = data.groups[p.data.type === "user" ? 0 : 1];
+        group.push({
+          name: p.data.title,
+          href: `/policies/${p.id}`,
+          external: false,
+          branded: false,
+        });
+        return data;
+      },
+      {
+        fullName: "Our Policies",
+        name: "Policies",
+        groups: [[], []],
+      } as NavigationData
+    )
+  } else {
+    const entry = await getEntry("navigation", id);
+
+    if (entry === undefined)
+      throw new Error(`Could not find navigation entry '${name}'.`);
+    return entry.data;
+  }
+}
+
 const { name } = Astro.props;
-const entry = await getEntry("navigation", name);
-
-if (entry === undefined)
-  throw new Error(`Could not find navigation entry '${name}'.`);
-
-const { data } = entry;
+const data = await loadNavigationEntry(name);
 
 import Branding from '@components/Branding.astro';
 import ExternalLink from '@components/ExternalLink.astro';
