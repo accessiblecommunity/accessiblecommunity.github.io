@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import components from '@lib/mdx';
 import PolicyLayout from "../../layouts/PolicyLayout.astro";
 
 export async function getStaticPaths() {
@@ -15,5 +16,5 @@ const { Content } = await render(entry);
 ---
 
 <PolicyLayout {title} {description} {updated}>
-  <Content />
+  <Content {components} />
 </PolicyLayout>
