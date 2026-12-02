@@ -4,7 +4,7 @@ import Branding from "@components/Branding.astro";
 import SiteNav from "@components/navigation/NavSiteSecondary.astro";
 import { areSimilarURLs } from "@lib/links";
 
-import { type Breadcrumbs } from "../lib/types";
+import { type Breadcrumbs } from "@lib/types";
 
 interface Props {
   title: string;
@@ -16,8 +16,8 @@ const { title, brandedTitle = false, crumbs = undefined, } = Astro.props;
 const breadCrumbs: Breadcrumbs = crumbs ?? [{ name: "Home", href: "/escape-room/" }];
 
 const navLinks = [{
-  name: "Build-Your-Own Rooms",
-  href: "/escape-room/themes",
+  name: "Escape Rooms",
+  href: "/escape-room/rooms",
 }, {
   name: "How it Works",
   href: "/escape-room/how-it-works",
@@ -120,8 +120,8 @@ const navLinks = [{
   //    outline: 1px solid white;
   // }
 
-  @import "../styles/dark-mode.scss";
-  @import "../styles/responsive-sizing.scss";
+  @import "../../styles/dark-mode.scss";
+  @import "../../styles/responsive-sizing.scss";
 
   #header-navbar {
     min-width: 320px;
