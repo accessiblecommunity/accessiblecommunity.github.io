@@ -84,6 +84,11 @@ clean-astro-content:
 	@$(RemoveDirCmd) $(call FixPath,$(SOURCE_DIR)/.astro)
 	@$(RemoveDirCmd) $(call FixPath,$(SOURCE_DIR)/node_modules/.astro-og-canvas)
 
+clean-e2e:
+	@echo Removing the Playwright directories.
+	@$(RemoveDirCmd) $(call FixPath,$(SOURCE_DIR)/playwright-report)
+	@$(RemoveDirCmd) $(call FixPath,$(SOURCE_DIR)/src/test-results)
+
 clean-js-dist:
 	@echo Removing the $(SOURCE_DIR)/dist directory.
 	@$(RemoveDirCmd) $(call FixPath,$(SOURCE_DIR)/dist)
@@ -95,5 +100,5 @@ clean-js-modules:
 clean: clean-js-dist clean-js-modules
 
 .PHONY: serve test-e2e report-e2e up up-e2e down build shell dist version \
-	clean clean-astro-content clean-js-dist clean-js-modules \
+	clean clean-astro-content clean-js-dist clean-e2e clean-js-modules \
 	.FORCE

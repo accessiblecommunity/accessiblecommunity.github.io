@@ -7,7 +7,7 @@ const layouts = [
   { name: "desktop", width: 1440, columns: 3 },
 ];
 
-for (const path of ["/escape-room/", "/rooms/"]) {
+for (const path of ["/escape-room/", "/escape-room/rooms/"]) {
   for (const layout of layouts) {
     for (const colorScheme of ["light", "dark"] as const) {
       test(`${path} room panels at ${layout.name} in ${colorScheme} mode`, async ({ page }) => {
@@ -19,7 +19,7 @@ for (const path of ["/escape-room/", "/rooms/"]) {
         const section = page.getByRole("region", { name: "Our Rooms" });
         const cards = section.getByRole("article");
         await expect(cards).toHaveCount(3);
-        await expect(section.getByRole("heading", { level: path === "/rooms/" ? 2 : 3 })).toHaveText([
+        await expect(section.getByRole("heading", { level: path === "/escape-room/rooms/" ? 2 : 3 })).toHaveText([
           "A Baking Bonanza",
           "A Corporate Conundrum",
           "Virtual Escape Room",
@@ -66,6 +66,6 @@ for (const path of ["/escape-room/", "/rooms/"]) {
 test("the escape-room homepage links to the new rooms listing", async ({ page }) => {
   await page.goto("/escape-room/");
   await page.getByRole("link", { name: "Explore our rooms" }).click();
-  await expect(page).toHaveURL(/\/rooms\/$/);
+  await expect(page).toHaveURL(new URLPattern({ pathname: '/escape-room/rooms' }));
   await expect(page.getByRole("heading", { name: "Our Rooms", level: 1 })).toBeVisible();
 });
