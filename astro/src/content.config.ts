@@ -73,6 +73,9 @@ const policies = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
+    type: z.enum(["staff", "user"]),
+    link: z.url().optional(),
+    updated: z.date().optional(),
   }),
 });
 

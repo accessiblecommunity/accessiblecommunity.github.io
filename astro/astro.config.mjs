@@ -64,7 +64,7 @@ export default defineConfig({
         // Bootstrap Icons
         bi: [
           // Navigation
-          'arrow-down-square', 'arrow-up-right-square', 'list',
+          'arrow-down-square', 'arrow-up-right-square', 'list', 'printer-fill',
           // Contact Info
           'envelope-at-fill', 'telephone-fill', 'geo-alt-fill',
           // Social Media
