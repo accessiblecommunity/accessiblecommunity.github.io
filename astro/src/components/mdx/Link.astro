@@ -8,10 +8,11 @@ interface Props {
 
 const { href, title = undefined } = Astro.props;
 const external = href.startsWith("http");
+const mailTo = href.startsWith("mailto:");
 ---
 
 {
   external
   ? <ExternalLink href={href} inline title={title}><slot /></ExternalLink>
-  : <a href={href} title={title}><slot /></a>
+  : <a {href} {title} class:list={[{'link-truncate': mailTo}]}><slot /></a>
 }
