@@ -1,5 +1,5 @@
 import { defineConfig } from "astro/config";
-import { unified } from "@astrojs/markdown-remark";
+// import { unified } from "@astrojs/markdown-remark";
 import styleGuide from "./style-guide/register.js";
 
 import icon from "astro-icon";
@@ -53,11 +53,11 @@ export default defineConfig({
     },
   },
 
-  markdown: {
-    processor: unified(),
-  },
+  // markdown: {
+  //   processor: unified(),
+  // },
   integrations: [
-    mdx({ processor: unified(), }),
+    mdx(),
     styleGuide(),
     icon({
       include: {
