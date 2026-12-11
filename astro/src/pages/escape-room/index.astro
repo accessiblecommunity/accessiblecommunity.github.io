@@ -29,7 +29,8 @@ import FlexColumn from "@components/FlexColumn.astro";
 import Row from "@components/Row.astro";
 import ThemedSection from "@components/ThemedSection.astro";
 import ImageCard from "@components/ImageCard.astro";
-// TODO: Once the `peerDependencies are update, use the plugin.
+import PlayerQuotes from "@components/escape-room/PlayerQuotes.astro";
+// TODO: Once the `peerDependencies are updated, use the plugin.
 // import { YouTube } from 'astro-lazy-youtube-embed'
 import YouTube from "@components/YouTube.astro";
 
@@ -151,6 +152,7 @@ import woodenPuzzles from "src/images/escape-room/wooden-puzzles.png";
       }
     </Row>
   </ThemedSection>
+  <PlayerQuotes />
   <CallToAction
     heading="Ready to take a look?"
     description="See the three rooms, what each one includes, and what they cost"
